@@ -42,27 +42,27 @@ useless_conversion = { level = "allow", priority = 2 }       # Types may change
 
 [workspace.dependencies]
 # local pin
-encointer-ceremonies-assignment = { path = "ceremonies/assignment", default-features = false, version = "26.0.0" }
-encointer-meetup-validation = { path = "ceremonies/meetup-validation", default-features = false, version = "26.0.0" }
-encointer-primitives = { path = "primitives", default-features = false, features = ["serde_derive"], version = "26.0.0" }
-encointer-rpc = { path = "rpc", version = "26.0.0" }
-ep-core = { path = "primitives/core", default-features = false, version = "26.0.0" }
-pallet-encointer-balances = { path = "balances", default-features = false, version = "26.0.0" }
-pallet-encointer-ceremonies = { path = "ceremonies", default-features = false, version = "26.0.0" }
-pallet-encointer-communities = { path = "communities", default-features = false, version = "26.0.0" }
-pallet-encointer-reputation-commitments = { path = "reputation-commitments", default-features = false, version = "26.0.0" }
-pallet-encointer-reputation-rings = { path = "reputation-rings", default-features = false, version = "26.0.0" }
-pallet-encointer-scheduler = { path = "scheduler", default-features = false, version = "26.0.0" }
-pallet-encointer-treasuries = { path = "treasuries", default-features = false, version = "26.0.0" }
-pallet-encointer-offline-payment = { path = "offline-payment", default-features = false, version = "26.0.0" }
-encointer-offline-payment-core = { path = "offline-payment/core", default-features = false, version = "26.0.0" }
+encointer-ceremonies-assignment = { path = "ceremonies/assignment", default-features = false, version = "27.0.0" }
+encointer-meetup-validation = { path = "ceremonies/meetup-validation", default-features = false, version = "27.0.0" }
+encointer-primitives = { path = "primitives", default-features = false, features = ["serde_derive"], version = "27.0.0" }
+encointer-rpc = { path = "rpc", version = "27.0.0" }
+ep-core = { path = "primitives/core", default-features = false, version = "27.0.0" }
+pallet-encointer-balances = { path = "balances", default-features = false, version = "27.0.0" }
+pallet-encointer-ceremonies = { path = "ceremonies", default-features = false, version = "27.0.0" }
+pallet-encointer-communities = { path = "communities", default-features = false, version = "27.0.0" }
+pallet-encointer-reputation-commitments = { path = "reputation-commitments", default-features = false, version = "27.0.0" }
+pallet-encointer-reputation-rings = { path = "reputation-rings", default-features = false, version = "27.0.0" }
+pallet-encointer-scheduler = { path = "scheduler", default-features = false, version = "27.0.0" }
+pallet-encointer-treasuries = { path = "treasuries", default-features = false, version = "27.0.0" }
+pallet-encointer-offline-payment = { path = "offline-payment", default-features = false, version = "27.0.0" }
+encointer-offline-payment-core = { path = "offline-payment/core", default-features = false, version = "27.0.0" }
 test-utils = { path = "test-utils" }
 # rpc apis
-encointer-balances-tx-payment-rpc-runtime-api = { path = "balances-tx-payment/rpc/runtime-api", version = "26.0.0" }
-pallet-encointer-bazaar-rpc-runtime-api = { path = "bazaar/rpc/runtime-api", version = "26.0.0" }
-pallet-encointer-ceremonies-rpc-runtime-api = { path = "ceremonies/rpc/runtime-api", version = "26.0.0" }
-pallet-encointer-communities-rpc-runtime-api = { path = "communities/rpc/runtime-api", version = "26.0.0" }
-pallet-encointer-treasuries-rpc-runtime-api = { path = "treasuries/rpc/runtime-api", version = "26.0.0" }
+encointer-balances-tx-payment-rpc-runtime-api = { path = "balances-tx-payment/rpc/runtime-api", version = "27.0.0" }
+pallet-encointer-bazaar-rpc-runtime-api = { path = "bazaar/rpc/runtime-api", version = "27.0.0" }
+pallet-encointer-ceremonies-rpc-runtime-api = { path = "ceremonies/rpc/runtime-api", version = "27.0.0" }
+pallet-encointer-communities-rpc-runtime-api = { path = "communities/rpc/runtime-api", version = "27.0.0" }
+pallet-encointer-treasuries-rpc-runtime-api = { path = "treasuries/rpc/runtime-api", version = "27.0.0" }
 
 # various
 array-bytes = "6.1.0"
@@ -89,8 +89,7 @@ pallet-timestamp = { version = "51.0.0", default-features = false }
 pallet-transaction-payment = { version = "52.0.0", default-features = false }
 sp-api = { version = "46.0.0", default-features = false }
 sp-application-crypto = { version = "51.0.0", default-features = false }
-# TODO stable2612: in-tree version on the rc tag is stale (23.0.0); back to "29.x" once on crates.io
-sp-arithmetic = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2612-rc1", default-features = false, version = "*" }
+sp-arithmetic = { version = "29.0.0", default-features = false }
 sp-core = { version = "45.0.0", default-features = false }
 sp-io = { version = "51.0.0", default-features = false }
 sp-runtime = { version = "51.0.0", default-features = false }
@@ -115,29 +114,6 @@ sp-inherents = "46.0.0"
 sp-keyring = "51.0.0"
 sp-keystore = "0.51.0"
 
-# TODO stable2612: remove once polkadot-sdk stable2612 is on crates.io (mirrors polkadot-fellows/runtimes#1439)
-[patch.crates-io]
-frame-benchmarking = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2612-rc1" }
-frame-support = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2612-rc1" }
-frame-system = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2612-rc1" }
-pallet-asset-tx-payment = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2612-rc1" }
-pallet-balances = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2612-rc1" }
-pallet-timestamp = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2612-rc1" }
-pallet-transaction-payment = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2612-rc1" }
-pallet-transaction-payment-rpc = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2612-rc1" }
-sc-rpc = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2612-rc1" }
-sc-rpc-api = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2612-rc1" }
-sp-api = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2612-rc1" }
-sp-application-crypto = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2612-rc1" }
-sp-blockchain = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2612-rc1" }
-sp-core = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2612-rc1" }
-sp-inherents = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2612-rc1" }
-sp-io = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2612-rc1" }
-sp-keyring = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2612-rc1" }
-sp-keystore = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2612-rc1" }
-sp-rpc = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2612-rc1" }
-sp-runtime = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2612-rc1" }
-sp-std = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2612-rc1" }
 
 #[patch.crates-io]
 #substrate-fixed = { path = "../substrate-fixed"}
