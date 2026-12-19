@@ -228,7 +228,7 @@ The encointer versioning policy (from `README.md` "Versioning") is "major versio
 
 ## Hand-off — publish
 
-The operator publishes the bumped crates manually using the dependency-ordered `cargo release publish ...` recipe in `README.md` ("crates.io" section). The skill MUST NOT run publish commands — this is a user-driven step.
+The operator publishes the bumped crates manually with `cargo publish --workspace` (see `README.md`, "crates.io" section). Before handing off, run `cargo publish --workspace --dry-run` on the final commit. If verification fails with an unexpected cargo error, such as a missing checksum for one of our crates, run `cargo clean` and retry. Run it without `--no-verify`, because the verify step is where publishing breaks. Allow about 50G of free disk. The skill MUST NOT run publish commands — this is a user-driven step.
 
 After publication, the operator confirms ("the new versions are on crates.io" or similar) and the skill resumes at Phase F.
 
