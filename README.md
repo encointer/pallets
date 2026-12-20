@@ -75,20 +75,18 @@ this has been the case in the past.
 
 #### crates.io
 
-use `cargo-release` we exclude non-public crates explicitly in tomls
+Publish all public crates with one command. `cargo publish --workspace` (cargo 1.90+) packages and verifies every
+crate in dependency order, and uploads them only at the end. Crates with `publish = false` are skipped.
 
 ```
-cargo install cargo-release
+# dry run: packages and builds every crate, uploads nothing
+cargo publish --workspace --dry-run
 
-# check workspace dependency tree
-cargo tree --workspace -i ep-core
-
-# add --execute if you're sure
-cargo release publish -p ep-core
-cargo release publish -p encointer-primitives
-cargo release publish -p pallet-encointer-scheduler -p pallet-encointer-balances
-cargo release publish -p pallet-encointer-communities -p encointer-ceremonies-assignment -p encointer-meetup-validation -p pallet-encointer-ceremonies -p pallet-encointer-bazaar -p pallet-encointer-reputation-commitments -p pallet-encointer-faucet -p pallet-encointer-treasuries -p pallet-encointer-democracy
-cargo release publish -p pallet-encointer-reputation-rings -p encointer-offline-payment-core -p pallet-encointer-offline-payment
-cargo release publish -p encointer-rpc -p encointer-balances-tx-payment -p encointer-balances-tx-payment-rpc-runtime-api -p encointer-balances-tx-payment-rpc -p pallet-encointer-bazaar-rpc-runtime-api -p pallet-encointer-bazaar-rpc -p pallet-encointer-ceremonies-rpc-runtime-api -p pallet-encointer-ceremonies-rpc -p pallet-encointer-communities-rpc-runtime-api -p pallet-encointer-communities-rpc -p pallet-encointer-treasuries-rpc-runtime-api -p pallet-encointer-treasuries-rpc
+# release
+cargo publish --workspace
 ```
+
+The verify step builds the RPC crates, so `protoc` must be installed. If verification fails with an unexpected cargo
+error, such as a missing checksum for one of our own crates, a stale `target/package` registry is the likely cause.
+Run `cargo clean` and retry.
 
